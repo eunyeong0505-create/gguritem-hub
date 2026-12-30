@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#F8F7F4">
   <meta name="color-scheme" content="light">
   <title>꾸르템 GGUR.ITEM — 일상꿀템 · 뷰티 · 살림 · 먹거리 편집샵</title>
-  <meta name="description" content="꾸르템 GGUR.ITEM — 일상꿀템 · 뷰티 · 살림 · 먹거리를 골라 담는 꾸르템의 편집샵. 올리브영 · 네이버 쇼핑 커넥트 · 쿠팡 파트너스 셀렉션.">
+  <meta name="description" content="꾸르템 GGUR.ITEM — 일상꿀템 · 뷰티 · 살림 · 먹거리를 골라 담는 꾸르템의 편집샵. 네이버 쇼핑 커넥트 · 쿠팡 파트너스 셀렉션.">
   <meta property="og:title" content="꾸르템 GGUR.ITEM — 일상꿀템 · 뷰티 · 살림 · 먹거리 편집샵">
   <meta property="og:description" content="귀찮음 줄여 주는 요즘 꿀템만 골라 담는 꾸르템의 편집샵.">
   <meta property="og:url" content="https://eunyeong0505-create.github.io/gguritem-hub/">
@@ -458,7 +458,7 @@
 
     .tabs {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 4px;
       padding: 4px;
       background: var(--wash);
@@ -1078,7 +1078,9 @@
         <p class="disclosure-title">제휴 안내</p>
         <p class="disclosure-line">※ 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
         <p class="disclosure-line">※ 이 페이지는 네이버 쇼핑 커넥트 활동의 일환으로, 판매 시 수수료를 제공받습니다.</p>
+        <!-- 올리브영 쇼핑 큐레이터 승인 후 아래 한 줄을 되살리세요:
         <p class="disclosure-line">※ 이 페이지는 올리브영 쇼핑 큐레이터 활동의 일환으로, 구매 시 일정 금액의 수수료를 제공받습니다.</p>
+        -->
       </section>
 
       <!-- =====================================================
@@ -1091,7 +1093,7 @@
         <div class="toolbar">
           <div class="tabs" role="tablist" aria-label="판매처별 필터">
             <button class="tab" type="button" role="tab" id="tab-all" aria-selected="true" aria-controls="productGrid" data-filter="all">전체</button>
-            <button class="tab" type="button" role="tab" id="tab-olive" aria-selected="false" aria-controls="productGrid" data-filter="olive">올리브영</button>
+            <!-- 올리브영 탭은 쇼핑 큐레이터 승인 후 다시 추가 -->
             <button class="tab" type="button" role="tab" id="tab-naver" aria-selected="false" aria-controls="productGrid" data-filter="naver">네이버</button>
             <button class="tab" type="button" role="tab" id="tab-coupang" aria-selected="false" aria-controls="productGrid" data-filter="coupang">쿠팡</button>
           </div>
@@ -1104,7 +1106,7 @@
               </svg>
               <input id="searchInput" type="search" placeholder="상품명 · 태그 검색" autocomplete="off" enterkeyhint="search" aria-label="상품명 또는 태그 검색">
             </label>
-            <span class="count-badge" id="countBadge" aria-live="polite">6개</span>
+            <span class="count-badge" id="countBadge" aria-live="polite">4개</span>
           </div>
         </div>
 
@@ -1175,42 +1177,13 @@
        [2] PRODUCTS — 쇼핑 링크 데이터
        ---------------------------------------------------------
        · 실제 제휴 링크를 받으면 각 항목의 url 에 붙여넣기만 하면 됩니다.
-       · channel : 'olive' | 'naver' | 'coupang'  (탭 필터와 자동 연결)
+       · channel : 'naver' | 'coupang'  (탭 필터와 자동 연결) — 올리브영('olive')은 승인 후 다시 넣기
        · url 이 비어 있으면 카드가 자동으로 "링크 연결 예정" 상태가 됩니다.
        · tone    : 'clay' | 'sage' | 'butter' | 'linen' | 'stone' | 'olive'
        · kicker / mark / num : 카드 썸네일의 타이포그래피 장식
        --------------------------------------------------------- */
+    /* 지금은 쿠팡 + 네이버 쇼핑 커넥트만 노출합니다. (올리브영은 승인 후 카드·탭·고지 한 줄을 되살리세요) */
     const PRODUCTS = [
-      {
-        id: "olive-01",
-        channel: "olive",
-        label: "올리브영",
-        kicker: "Olive Young",
-        tag: "다이어트·뷰티",
-        title: "데일리 이너 케어 루틴",
-        sub: "올리브영 쇼핑 큐레이터 셀렉션",
-        mark: "Beauty",
-        num: "01",
-        tone: "clay",
-        url: "",              // ← 올리브영 제휴 링크를 붙여넣으세요
-        status: "링크 연결 예정",
-        cta: "준비 중"
-      },
-      {
-        id: "olive-02",
-        channel: "olive",
-        label: "올리브영",
-        kicker: "Olive Young",
-        tag: "다이어트·뷰티",
-        title: "가볍게 시작하는 식단 아이템",
-        sub: "올리브영 쇼핑 큐레이터 셀렉션",
-        mark: "Diet",
-        num: "02",
-        tone: "sage",
-        url: "",              // ← 올리브영 제휴 링크를 붙여넣으세요
-        status: "링크 연결 예정",
-        cta: "준비 중"
-      },
       {
         id: "naver-01",
         channel: "naver",
@@ -1220,7 +1193,7 @@
         title: "요즘 뜨는 먹거리 · 간식",
         sub: "꾸르템 크리에이터샵 컬렉션",
         mark: "Pantry",
-        num: "03",
+        num: "01",
         tone: "butter",
         url: "https://cshop.naver.com/lumipick",   // 현재 연결된 크리에이터샵
         status: "링크 연결 예정",
@@ -1236,7 +1209,7 @@
         title: "매일 쓰는 살림 아이템",
         sub: "꾸르템 크리에이터샵 컬렉션",
         mark: "Living",
-        num: "04",
+        num: "02",
         tone: "linen",
         url: "https://cshop.naver.com/lumipick",   // 현재 연결된 크리에이터샵
         status: "링크 연결 예정",
@@ -1252,7 +1225,7 @@
         title: "주방 편의 살림템",
         sub: "쿠팡 파트너스 데일리 셀렉션",
         mark: "Kitchen",
-        num: "05",
+        num: "03",
         tone: "stone",
         url: "",              // ← 쿠팡 파트너스 링크를 붙여넣으세요
         status: "링크 연결 예정",
@@ -1267,7 +1240,7 @@
         title: "홈케어 · 수납 정리템",
         sub: "쿠팡 파트너스 데일리 셀렉션",
         mark: "Home",
-        num: "06",
+        num: "04",
         tone: "olive",
         url: "",              // ← 쿠팡 파트너스 링크를 붙여넣으세요
         status: "링크 연결 예정",
