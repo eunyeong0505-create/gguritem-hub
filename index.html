@@ -642,6 +642,42 @@
       opacity: 0.5;
     }
 
+    /* ---- Photo thumbnail (실제 상품 사진 카드) ---- */
+    .thumb.has-photo { color: #FFFFFF; }
+    .thumb.has-photo::before {
+      /* 사진 위 가독성 스크림 (상·하단 어두운 그라데이션) */
+      right: auto;
+      bottom: auto;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      border: 0;
+      border-radius: 0;
+      background: linear-gradient(180deg, rgba(22, 16, 10, 0.36) 0%, rgba(22, 16, 10, 0) 32%, rgba(22, 16, 10, 0) 68%, rgba(22, 16, 10, 0.44) 100%);
+    }
+    .thumb.has-photo::after { display: none; }
+    .thumb-photo {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .thumb.has-photo .thumb-kicker {
+      opacity: 0.95;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+    }
+    .thumb.has-photo .thumb-mark { display: none; }
+    .thumb.has-photo .thumb-num {
+      opacity: 0.9;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+    }
+
     /* Thumbnail color tones */
     .tone-clay   { background: linear-gradient(148deg, #EFE1D8 0%, #F8F0EA 62%, #FBF7F3 100%); color: #6E4A3C; }
     .tone-sage   { background: linear-gradient(148deg, #D9E1D1 0%, #EAF0E3 62%, #F5F7F1 100%); color: #3E5238; }
@@ -1179,11 +1215,29 @@
        · 실제 제휴 링크를 받으면 각 항목의 url 에 붙여넣기만 하면 됩니다.
        · channel : 'naver' | 'coupang'  (탭 필터와 자동 연결) — 올리브영('olive')은 승인 후 다시 넣기
        · url 이 비어 있으면 카드가 자동으로 "링크 연결 예정" 상태가 됩니다.
+       · image : 상품 사진 경로(assets/...) — 넣으면 사진 썸네일, 없으면 타이포 썸네일
        · tone    : 'clay' | 'sage' | 'butter' | 'linen' | 'stone' | 'olive'
        · kicker / mark / num : 카드 썸네일의 타이포그래피 장식
        --------------------------------------------------------- */
     /* 지금은 쿠팡 + 네이버 쇼핑 커넥트만 노출합니다. (올리브영은 승인 후 카드·탭·고지 한 줄을 되살리세요) */
     const PRODUCTS = [
+      {
+        id: "coupang-jokbal",
+        channel: "coupang",
+        label: "쿠팡",
+        kicker: "Coupang",
+        tag: "먹거리·야식",
+        title: "하이포크 갓성비 족발 2.5kg",
+        sub: "배달 4만 원 대신 2만 원대 · 4~6인분 국내산 한돈",
+        mark: "Jokbal",
+        num: "01",
+        tone: "clay",
+        image: "assets/jokbal-2.5kg.jpg",   // 실제 상품 사진 (쿠팡 상품 이미지)
+        url: "https://link.coupang.com/a/jUvJb70GUS",   // 쿠팡 파트너스 정식 링크
+        status: "인기",
+        cta: "쿠팡에서 보기",
+        ctaArrow: true
+      },
       {
         id: "naver-01",
         channel: "naver",
@@ -1193,7 +1247,7 @@
         title: "요즘 뜨는 먹거리 · 간식",
         sub: "꾸르템 크리에이터샵 컬렉션",
         mark: "Pantry",
-        num: "01",
+        num: "02",
         tone: "butter",
         url: "https://cshop.naver.com/lumipick",   // 현재 연결된 크리에이터샵
         status: "링크 연결 예정",
@@ -1209,27 +1263,12 @@
         title: "매일 쓰는 살림 아이템",
         sub: "꾸르템 크리에이터샵 컬렉션",
         mark: "Living",
-        num: "02",
+        num: "03",
         tone: "linen",
         url: "https://cshop.naver.com/lumipick",   // 현재 연결된 크리에이터샵
         status: "링크 연결 예정",
         cta: "보러가기",
         ctaArrow: true
-      },
-      {
-        id: "coupang-01",
-        channel: "coupang",
-        label: "쿠팡",
-        kicker: "Coupang",
-        tag: "살림·생활",
-        title: "주방 편의 살림템",
-        sub: "쿠팡 파트너스 데일리 셀렉션",
-        mark: "Kitchen",
-        num: "03",
-        tone: "stone",
-        url: "",              // ← 쿠팡 파트너스 링크를 붙여넣으세요
-        status: "링크 연결 예정",
-        cta: "준비 중"
       },
       {
         id: "coupang-02",
@@ -1289,8 +1328,17 @@
       const ctaClass = hasUrl ? "card-cta" : "card-cta is-pending";
       const delay = (index * 35) + "ms";
 
+      // 상품 사진이 있으면 사진 썸네일로 렌더 (assets/... 또는 https://...)
+      const photoSrc = typeof product.image === "string" ? product.image.trim() : "";
+      const hasPhoto = /^(assets\/[^"'<>\s]+|https?:\/\/[^\s]+)$/i.test(photoSrc);
+      const thumbClass = 'thumb tone-' + tone + (hasPhoto ? ' has-photo' : '');
+      const photoLine = hasPhoto
+        ? '  <img class="thumb-photo" src="' + escapeHtml(photoSrc) + '" alt="" loading="lazy" decoding="async">'
+        : '';
+
       const inner = [
-        '<div class="thumb tone-' + tone + '" aria-hidden="true">',
+        '<div class="' + thumbClass + '" aria-hidden="true">',
+        photoLine,
         '  <span class="thumb-kicker">' + escapeHtml(product.kicker || product.label || "") + '</span>',
         '  <span class="thumb-mark">' + escapeHtml(product.mark || "Pick") + '</span>',
         '  <span class="thumb-num">' + escapeHtml(product.num || "") + '</span>',

@@ -3,7 +3,7 @@
 인스타그램 `@ggur.item` 프로필에 연결하는 꾸르템 편집샵 링크 허브입니다.
 
 - 라이브 주소: https://eunyeong0505-create.github.io/gguritem-hub/
-- 구성: `index.html` 단일 파일 (Pretendard · Cormorant Garamond 웹폰트 CDN 외 외부 의존성 없음)
+- 구성: `index.html` + `assets/`(상품 사진) · Pretendard · Cormorant Garamond 웹폰트 CDN 외 외부 의존성 없음
 
 ## 수정할 때
 
